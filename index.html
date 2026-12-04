@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>가족 에세이 베타 테스트 — 연령별 60문항</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background: #ffffff;
+      color: #111111;
+      font-family: 'Noto Serif KR', serif;
+      line-height: 1.85;
+    }
+    .wrap {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 40px 20px 100px;
+    }
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      border-bottom: 1px solid #e5e5e5;
+      padding-bottom: 12px;
+      margin-bottom: 28px;
+      font-size: 14px;
+      color: #555555;
+    }
+    h1 {
+      font-size: 28px;
+      font-weight: 500;
+      margin: 0 0 10px;
+    }
+    .desc {
+      color: #555555;
+      font-size: 14px;
+      margin-bottom: 28px;
+    }
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+    .age-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 12px;
+      margin-bottom: 32px;
+    }
+    label {
+      display: block;
+      font-size: 13px;
+      color: #555555;
+      margin-bottom: 6px;
+    }
+    input[type="text"], textarea {
+      width: 100%;
+      box-sizing: border-box;
+      font-family: 'Noto Serif KR', serif;
+      font-size: 15px;
+      color: #111111;
+      background: #ffffff;
+      border: 1px solid #dcdcdc;
+      padding: 10px 12px;
+      border-radius: 2px;
+    }
+    textarea {
+      min-height: 90px;
+      resize: vertical;
+    }
+    .age-btn {
+      text-align: left;
+      background: #ffffff;
+      border: 1px solid #dcdcdc;
+      padding: 14px;
+      cursor: pointer;
+      font-family: 'Noto Serif KR', serif;
+      color: #111111;
+    }
+    .age-btn.active {
+      border: 2px solid #111111;
+      background: #fafafa;
+    }
+    .age-btn strong {
+      display: block;
+      font-size: 15px;
+      margin-bottom: 4px;
+    }
+    .age-btn span {
+      display: block;
+      font-size: 12px;
+      color: #666666;
+    }
+    .part-box {
+      margin-top: 36px;
+      padding-top: 20px;
+      border-top: 1px solid #111111;
+    }
+    .part-title {
+      font-size: 20px;
+      font-weight: 500;
+      margin: 0 0 4px;
+    }
+    .part-sub {
+      font-size: 13px;
+      color: #666666;
+      margin: 0 0 16px;
+    }
+    .q-item {
+      padding: 18px 0;
+      border-bottom: 1px solid #efefef;
+    }
+    .q-title {
+      font-size: 15px;
+      font-weight: 500;
+      margin-bottom: 8px;
+    }
+    .q-tools {
+      display: flex;
+      justify-content: flex-end;
+      margin-top: 8px;
+    }
+    .pass-btn {
+      background: #ffffff;
+      color: #111111;
+      border: 1px solid #cccccc;
+      padding: 8px 12px;
+      font-size: 12px;
+      cursor: pointer;
+      font-family: 'Noto Serif KR', serif;
+    }
+    .pass-btn.passed {
+      background: #111111;
+      color: #ffffff;
+      border-color: #111111;
+    }
+    .photo-final-box {
+      margin-top: 44px;
+      padding: 24px 20px;
+      border: 1px solid #111111;
+      background: #fafafa;
+    }
+    .photo-final-box h2 {
+      margin: 0 0 6px;
+      font-size: 19px;
+      font-weight: 500;
+    }
+    .photo-final-box p {
+      margin: 0 0 16px;
+      font-size: 13px;
+      color: #555555;
+    }
+    .photo-slot {
+      margin-bottom: 10px;
+    }
+    .btn-row {
+      margin-top: 32px;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .btn-dark {
+      background: #111111;
+      color: #ffffff;
+      border: 1px solid #111111;
+      padding: 12px 22px;
+      font-size: 14px;
+      cursor: pointer;
+      font-family: 'Noto Serif KR', serif;
+    }
+    .btn-light {
+      background: #ffffff;
+      color: #111111;
+      border: 1px solid #111111;
+      padding: 12px 18px;
+      font-size: 14px;
+      cursor: pointer;
+      font-family: 'Noto Serif KR', serif;
+    }
+    #statusMsg {
+      margin-top: 16px;
+      font-size: 14px;
+      color: #333333;
+    }
+    #draftOutput {
+      margin-top: 28px;
+      padding: 28px;
+      border: 1px solid #111111;
+      display: none;
+      white-space: pre-wrap;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top-bar">
+      <span>가족 에세이 베타 테스트 · 연령별 60문항</span>
+      <span id="countDisplay">답변 0 / 60문항</span>
+    </div>
+
+    <h1>우리의 시간을 한 권의 책으로</h1>
+    <p class="desc">아이 연령대를 선택하면 해당 시기에 맞는 60개 질문이 표시됩니다. 각 파트는 1번부터 시작하며, 기억나는 질문만 답하고 나머지는 건너뛰셔도 됩니다.</p>
+
+    <div class="info-grid">
+      <div>
+        <label for="momName">어머니 성함 또는 필명</label>
+        <input id="momName" type="text" placeholder="예: 김서연" />
+      </div>
+      <div>
+        <label for="kidName">아이 이름 또는 애칭</label>
+        <input id="kidName" type="text" placeholder="예: 하준(별)" />
+      </div>
+    </div>
+
+    <label>아이의 현재 연령대를 선택하세요</label>
+    <div class="age-grid" id="ageButtons">
+      <button type="button" class="age-btn active" data-age="u3">
+        <strong>3세 미만 (60문항)</strong>
+        <span>탄생·신생아·첫걸음마 중심</span>
+      </button>
+      <button type="button" class="age-btn" data-age="u8">
+        <strong>8세 미만 (60문항)</strong>
+        <span>유아·입학 + 3세 미만 추억 20%</span>
+      </button>
+      <button type="button" class="age-btn" data-age="u12">
+        <strong>12세 미만 (60문항)</strong>
+        <span>성장·관계 + 어린 시절 추억 20%</span>
+      </button>
+      <button type="button" class="age-btn" data-age="u20">
+        <strong>20세 미만 (60문항)</strong>
+        <span>청소년기·대화·스무 살 출발선</span>
+      </button>
+    </div>
+
+    <div id="questionArea"></div>
+
+    <section class="photo-final-box" id="finalPhotoSection">
+      <h2>마지막 사진 제출 메모 (최대 5장)</h2>
+      <p>책에 넣고 싶은 사진이 있다면 마지막에 최대 5장까지만 어떤 사진인지 적어주세요. (원본 사진 파일은 카톡이나 공유 앨범으로 따로 전달해 주시면 됩니다.)</p>
+      <div class="photo-slot">
+        <label for="photo_1">사진 1</label>
+        <input id="photo_1" class="final-photo-input" type="text" placeholder="예: 갓 태어난 날 품에 안은 사진" />
+      </div>
+      <div class="photo-slot">
+        <label for="photo_2">사진 2</label>
+        <input id="photo_2" class="final-photo-input" type="text" placeholder="예: 첫걸음마 떼던 날 사진" />
+      </div>
+      <div class="photo-slot">
+        <label for="photo_3">사진 3</label>
+        <input id="photo_3" class="final-photo-input" type="text" placeholder="예: 가족 나들이 때 찍은 사진" />
+      </div>
+      <div class="photo-slot">
+        <label for="photo_4">사진 4</label>
+        <input id="photo_4" class="final-photo-input" type="text" placeholder="예: 웃는 모습이 가장 예쁜 사진" />
+      </div>
+      <div class="photo-slot">
+        <label for="photo_5">사진 5</label>
+        <input id="photo_5" class="final-photo-input" type="text" placeholder="예: 최근 함께 찍은 사진" />
+      </div>
+    </section>
+
+    <div class="btn-row">
+      <button type="button" class="btn-dark" id="submitSheetBtn">답변 제출하기 (시트 자동 저장)</button>
+      <button type="button" class="btn-light" id="makePreviewBtn">책 초안 미리보기</button>
+      <button type="button" class="btn-light" id="copyDraftBtn">초안 복사</button>
+      <button type="button" class="btn-light" id="saveTxtBtn">.TXT 저장</button>
+    </div>
+
+    <div id="statusMsg"></div>
+    <div id="draftOutput"></div>
+  </div>
+
+  <script>
+    const APPS_SCRIPT_WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbxVsBOarhNoyVJYruJEKQmGd_aKX-mP5n5oQSE1cBy5d4URYGkm9YlR6nd5c4koRoDKeA/exec';
+    const LAST_Q = '행복할 일들만 남은 너에게 엄마가 꼭 하고 싶은 말';
+    const ENDING_LINE = '이 책은 세상에 발견되지 않지만 너를 위해 남겨둔 단 한권의 책이다. 엄마의 아이로 태어나줘서 고맙다.';
+
+    const PART1 = [
+      '엄마와 아빠는 처음 어떻게 만나게 되었고, 첫인상은 어땠나요?',
+      '"이 사람과 평생을 함께하겠구나" 하고 마음이 기울었던 순간은 언제였나요?',
+      '연애나 결혼 준비 과정에서 지금도 웃으며 꺼내는 둘만의 기억이 있나요?',
+      '신혼 초 서툴지만 따뜻했던 기억이나 둘이 자주 가던 장소가 있나요?',
+      '너를 만나기 전, 엄마와 아빠가 함께 품고 있던 꿈은 무엇이었나요?'
+    ];
+
+    const LETTER_5 = [
+      '지금의 너를 바라보며 평소 쑥스러워서 자주 못 했던 칭찬 한마디를 적어주세요.',
+      '엄마가 완벽하지 않아서 미안했던 순간이 있다면 솔직한 마음을 전해주세요.',
+      '살아가다 넘어지거나 외로울 때 네가 꼭 기억했으면 하는 엄마만의 말은 무엇인가요?',
+      '네가 어떤 모습으로 자라든 엄마가 변함없이 응원하겠다는 약속을 남겨주세요.',
+      LAST_Q
+    ];
+
+    const QUESTION_BANK = {
+      u3: {
+        p2: [
+          '임신 테스트기 두 줄을 처음 확인했던 날, 어디서 누구와 있었나요?',
+          '임신 소식을 가족에게 처음 알렸을 때 가장 기억에 남는 반응은 무엇이었나요?',
+          '태명을 무엇으로 지었고, 그 이름에 담긴 뜻이나 유래는 무엇인가요?',
+          '입덧 때문에 고생했거나 임신 중 유독 당겼던 음식에 얽힌 기억이 있나요?',
+          '초음파 사진을 처음 받아 들고 한참을 들여다보며 했던 생각은 무엇인가요?',
+          '뱃속 아이에게 들려주던 태교 노래나 동화, 자주 건넸던 말버릇이 있나요?',
+          '출산 가방을 싸면서 가장 설렜던 배냇저고리나 작은 물건이 있나요?',
+          '진통이나 출산 신호가 시작되던 날의 시간과 병원으로 향하던 길의 풍경은 어땠나요?',
+          '분만실이나 수술실 앞에서 기다리던 시간, 가장 크게 들렸던 소리나 감정은 무엇이었나요?',
+          '아이가 태어나 첫울음을 터뜨렸을 때, 그 울음소리가 어떻게 들렸나요?',
+          '갓 태어난 아이의 얼굴과 손발을 처음 자세히 들여다봤을 때 가장 신기했던 곳은 어디였나요?',
+          '조리원이나 집으로 처음 아이를 데려오던 날, 차 안에서의 긴장감이나 풍경은 어땠나요?',
+          '신생아 시절 새벽 수유를 하며 창밖을 바라보던 시간, 그때 기분은 어땠나요?',
+          '배꼽이 떨어지던 날이나 첫 목욕을 시키던 날의 조심스러웠던 기억을 들려주세요.',
+          '백일이나 첫돌 무렵 사진 중 가장 기억에 남는 한 장과 그날의 에피소드는 무엇인가요?'
+        ],
+        p3: [
+          '아이가 처음 뒤집기를 하거나 배밀이를 시작하던 날, 집 안 분위기는 어땠나요?',
+          '아무것도 잡지 않고 첫걸음마를 떼던 순간, 어디서 몇 발자국이나 걸었나요?',
+          '아이 입에서 나온 첫마디와 그때의 상황을 생생하게 기억하시나요?',
+          '기저귀를 떼려 시도하거나 혼자 숟가락질을 연습하며 씩씩하게 도전하던 모습은 어땠나요?',
+          '아이가 태어나 처음으로 열이 올랐던 밤, 어떻게 밤을 지새우셨나요?',
+          '가루약이나 물약 먹이기, 예방접종 날 아이가 보였던 표정 중 웃픈 기억이 있나요?',
+          '침대나 소파에서 떨어질 뻔했거나 부딪혀서 심장이 철렁했던 아찔한 순간이 있나요?',
+          '이유식을 처음 시작하던 날, 온 얼굴에 묻히며 먹던 귀여운 장면이 있나요?',
+          '아이가 유독 애착을 가졌던 인형, 이불, 쪽쪽이, 장난감에 얽힌 이야기가 있나요?',
+          '아기띠를 매고 걷던 산책길이나 유모차를 밀며 마주친 사소한 풍경을 들려주세요.',
+          '목욕 시간이나 로션을 발라줄 때 아이가 가장 좋아하던 장난이나 웃음 포인트는 무엇인가요?',
+          '처음으로 가족 나들이나 여행을 떠났을 때, 짐 한 보따리와 함께 남은 추억은 무엇인가요?',
+          '할머니·할아버지나 친척 품에 안겨 사랑받던 따뜻한 장면이 있다면 들려주세요.',
+          '아빠와 아이가 함께 놀아주는 모습 중 엄마가 몰래 사진으로 남기고 싶
